@@ -48,6 +48,90 @@
       </header>
 
       <div v-if="currentView === 'dashboard'" class="space-y-12">
+        <!-- Estatísticas de Visitantes -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+              <Icon name="lucide:bar-chart-3" class="w-5 h-5 text-primary-600" />
+              Visitantes Únicos
+            </h2>
+            <button @click="fetchVisitStats" :disabled="visitStats.loading"
+              class="text-xs bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50">
+              <Icon name="lucide:refresh-cw" class="w-3.5 h-3.5" :class="{ 'animate-spin': visitStats.loading }" />
+              Atualizar
+            </button>
+          </div>
+
+          <div v-if="visitStats.error"
+            class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-sm">
+            Não foi possível carregar as estatísticas de visitas. Verifique se as regras do Firestore permitem leitura na coleção <code class="font-mono font-semibold">analytics_daily</code>.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-gray-500">Hoje</span>
+                <div class="w-9 h-9 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center">
+                  <Icon name="lucide:eye" class="w-4 h-4" />
+                </div>
+              </div>
+              <p class="text-3xl font-bold tabular-nums">
+                {{ visitStats.loading ? '—' : visitStats.today.toLocaleString('pt-BR') }}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">Visitantes únicos hoje</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-gray-500">Últimos 7 dias</span>
+                <div class="w-9 h-9 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center">
+                  <Icon name="lucide:calendar-days" class="w-4 h-4" />
+                </div>
+              </div>
+              <p class="text-3xl font-bold tabular-nums">
+                {{ visitStats.loading ? '—' : visitStats.last7Days.toLocaleString('pt-BR') }}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">Soma diária da última semana</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-gray-500">Últimos 30 dias</span>
+                <div class="w-9 h-9 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center">
+                  <Icon name="lucide:trending-up" class="w-4 h-4" />
+                </div>
+              </div>
+              <p class="text-3xl font-bold tabular-nums">
+                {{ visitStats.loading ? '—' : visitStats.last30Days.toLocaleString('pt-BR') }}
+              </p>
+              <p class="text-xs text-gray-400 mt-1">Soma diária do último mês</p>
+            </div>
+          </div>
+
+          <!-- Mini gráfico de barras dos últimos 30 dias -->
+          <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Visitas diárias (últimos 30 dias)</span>
+              <span class="text-xs text-gray-400">Máx: {{ visitStatsMax.toLocaleString('pt-BR') }} / dia</span>
+            </div>
+            <div class="flex items-end gap-1 h-28 pt-2">
+              <div v-for="day in visitStats.dailySeries" :key="day.date"
+                class="flex-1 h-full flex flex-col justify-end group relative">
+                <div
+                  class="w-full rounded-t bg-primary-500/80 dark:bg-primary-400/80 group-hover:bg-primary-600 dark:group-hover:bg-primary-300 transition-all"
+                  :style="{ height: day.count > 0 ? `${Math.max(8, Math.round((day.count / visitStatsMax) * 100))}%` : '3px', opacity: day.count > 0 ? 1 : 0.2 }"
+                  :title="`${day.label}: ${day.count} ${day.count === 1 ? 'visita' : 'visitas'}`">
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-400 mt-2">
+              <span>{{ visitStats.dailySeries[0]?.label || '' }}</span>
+              <span>{{ visitStats.dailySeries[Math.floor(visitStats.dailySeries.length / 2)]?.label || '' }}</span>
+              <span>Hoje</span>
+            </div>
+          </div>
+        </section>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div @click="openForm('new_devocional')"
             class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-500 cursor-pointer transition-colors group">
@@ -952,7 +1036,8 @@
 <script setup>
 import { ref, computed, onMounted, reactive } from 'vue'
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
-import { collection, addDoc, updateDoc, doc, deleteDoc, getDocs, query, orderBy, serverTimestamp } from 'firebase/firestore'
+import { collection, addDoc, updateDoc, doc, deleteDoc, getDocs, query, orderBy, where, documentId, serverTimestamp } from 'firebase/firestore'
+import { ANALYTICS_COLLECTION, getLastNDaysKeys } from '~/utils/analytics'
 
 useHead({
   title: 'Admin',
@@ -996,6 +1081,20 @@ const artigosList = ref([])
 const estudosList = ref([])
 const materiaisList = ref([])
 const editingId = ref(null)
+
+const visitStats = reactive({
+  loading: true,
+  error: false,
+  today: 0,
+  last7Days: 0,
+  last30Days: 0,
+  dailySeries: []
+})
+
+const visitStatsMax = computed(() => {
+  const max = Math.max(0, ...visitStats.dailySeries.map(d => d.count))
+  return max > 0 ? max : 1
+})
 
 const devocionaisPt = computed(() => {
   return devocionaisList.value.filter(dev => hasDocTranslation(dev, 'pt-BR'))
@@ -1118,6 +1217,56 @@ const fetchLists = async () => {
   }
 }
 
+const fetchVisitStats = async () => {
+  if (!$firestore) return
+  visitStats.loading = true
+  visitStats.error = false
+
+  try {
+    const keys30 = getLastNDaysKeys(30)
+    const startKey = keys30[0]
+    const keys7Set = new Set(keys30.slice(-7))
+    const todayKey = keys30[keys30.length - 1]
+
+    const q = query(
+      collection($firestore, ANALYTICS_COLLECTION),
+      where(documentId(), '>=', startKey)
+    )
+    const snap = await getDocs(q)
+    const countsByDate = new Map()
+    snap.forEach((d) => {
+      const data = d.data()
+      countsByDate.set(d.id, Number(data?.count || 0))
+    })
+
+    let last7 = 0
+    let last30 = 0
+    const series = keys30.map((dateKey) => {
+      const count = countsByDate.get(dateKey) || 0
+      last30 += count
+      if (keys7Set.has(dateKey)) {
+        last7 += count
+      }
+      const [, m, d] = dateKey.split('-')
+      return {
+        date: dateKey,
+        label: `${d}/${m}`,
+        count
+      }
+    })
+
+    visitStats.today = countsByDate.get(todayKey) || 0
+    visitStats.last7Days = last7
+    visitStats.last30Days = last30
+    visitStats.dailySeries = series
+  } catch (error) {
+    console.error('Erro ao buscar estatísticas de visitas:', error)
+    visitStats.error = true
+  } finally {
+    visitStats.loading = false
+  }
+}
+
 const formatDate = (timestamp) => {
   if (!timestamp) return ''
   return timestamp.toDate().toLocaleDateString('pt-BR')
@@ -1129,6 +1278,7 @@ onMounted(() => {
       isAuthenticated.value = !!user
       if (user) {
         fetchLists()
+        fetchVisitStats()
       }
     })
   }
