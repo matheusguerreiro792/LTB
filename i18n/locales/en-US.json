@@ -154,5 +154,16 @@
     "lgpdText": "In accordance with applicable data protection laws (including Brazil's LGPD - Law No. 13.709/2018), you have the right to transparency regarding data processing and may revoke advertising cookie consent at any time via your browser settings or the opt-out links above.",
     "changesTitle": "6. Changes to This Policy",
     "changesText": "We may update this Privacy Policy periodically to reflect site improvements, legal requirements, or partner policies such as Google AdSense. We encourage you to review this page occasionally to stay informed."
+  },
+  "pwa": {
+    "installTitle": "Install Viva a Bíblia",
+    "installDescription": "Add to your home screen for quick access and offline reading.",
+    "installButton": "Install",
+    "updateTitle": "New version available",
+    "updateDescription": "Update to get the latest content and improvements.",
+    "updateButton": "Update",
+    "offlineReady": "App ready to work offline.",
+    "dismiss": "Not now",
+    "close": "Close"
   }
 }

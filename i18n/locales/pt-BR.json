@@ -154,5 +154,16 @@
     "lgpdText": "Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você tem direito à transparência sobre o tratamento de dados, bem como a revogar o consentimento de cookies de publicidade diretamente nas configurações do seu navegador ou nos links indicados acima.",
     "changesTitle": "6. Alterações nesta Política",
     "changesText": "Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias no site ou exigências legais e de parceiros como o Google. Recomendamos que você revise esta página regularmente para se manter informado."
+  },
+  "pwa": {
+    "installTitle": "Instalar Viva a Bíblia",
+    "installDescription": "Adicione à tela inicial para acesso rápido e leitura offline.",
+    "installButton": "Instalar",
+    "updateTitle": "Nova versão disponível",
+    "updateDescription": "Atualize para obter os conteúdos e melhorias mais recentes.",
+    "updateButton": "Atualizar",
+    "offlineReady": "Aplicativo pronto para uso offline.",
+    "dismiss": "Agora não",
+    "close": "Fechar"
   }
 }
