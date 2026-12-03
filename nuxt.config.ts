@@ -48,7 +48,7 @@ export default defineNuxtConfig({
       name: 'Viva a Bíblia',
       short_name: 'Viva a Bíblia',
       description: 'Devocionais diários e estudos teológicos gratuitos baseados em comentários de Matthew Henry.',
-      theme_color: '#7c3aed',
+      theme_color: '#351966',
       background_color: '#ffffff',
       display: 'standalone',
       orientation: 'portrait',
