@@ -23,7 +23,7 @@ useHead(() => ({
   meta: [
     ...(i18nHead.value.meta || []),
     { name: 'description', content: t('seo.defaultDescription') },
-    { name: 'theme-color', content: '#7c3aed' },
+    { name: 'theme-color', content: '#351966' },
     { name: 'apple-mobile-web-app-capable', content: 'yes' },
     { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
     { name: 'apple-mobile-web-app-title', content: 'Viva a Bíblia' }
