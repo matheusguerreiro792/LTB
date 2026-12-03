@@ -104,7 +104,7 @@
             class="group bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden hover:shadow-xl hover:shadow-gray-200/50 dark:hover:shadow-none dark:hover:border-gray-700 transition-all">
             <NuxtLink v-if="estudo.imagemCapa" :to="localePath(`/estudos/${estudo.id}`)"
               class="block aspect-video bg-gray-100 dark:bg-gray-800 relative overflow-hidden border-b border-gray-100 dark:border-gray-800">
-              <img :src="estudo.imagemCapa" :alt="estudo.titulo"
+              <img :src="resolveImageUrl(estudo.imagemCapa)" :alt="estudo.titulo"
                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </NuxtLink>
             <div class="p-6 space-y-4">

@@ -50,7 +50,7 @@
 
       <!-- Capa do estudo (se existir) -->
       <div v-if="estudo.imagemCapa" class="aspect-video bg-gray-100 dark:bg-gray-800 rounded-3xl overflow-hidden relative border border-gray-200 dark:border-gray-700/50">
-        <img :src="estudo.imagemCapa" :alt="estudo.titulo" class="absolute inset-0 w-full h-full object-cover" />
+        <img :src="resolveImageUrl(estudo.imagemCapa)" :alt="estudo.titulo" class="absolute inset-0 w-full h-full object-cover" />
       </div>
 
       <div class="ad-slot-fluid my-8">
@@ -63,7 +63,7 @@
       </div>
 
       <!-- Área de Compartilhamento e Próximos Passos -->
-      <footer class="pt-10 mt-10 border-t border-gray-100 dark:border-gray-800 space-y-8">
+      <footer v-if="hasMaterials" class="pt-10 mt-10 border-t border-gray-100 dark:border-gray-800 space-y-8">
         <div class="bg-gray-50 dark:bg-gray-900 rounded-3xl p-8 text-center space-y-4">
           <h3 class="font-bold text-xl">{{ $t('studies.footerTitle') }}</h3>
           <p class="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto">
@@ -92,6 +92,17 @@ const id = route.params.id
 
 const { data: rawEstudo, pending: isLoading } = await useFetch(`/api/estudos/${id}`, {
   key: `estudo-${id}`
+})
+
+const { data: materiaisData } = await useFetch('/api/materiais', {
+  key: 'materiais-list',
+  default: () => []
+})
+
+const hasMaterials = computed(() => {
+  return (materiaisData.value || []).some(
+    item => item.ativo !== false && hasDocTranslation(item, locale.value)
+  )
 })
 
 const estudo = computed(() => useLocalizedDoc(rawEstudo.value, locale.value))

@@ -36,7 +36,7 @@
       <article v-for="estudo in filteredEstudos" :key="estudo.id" class="group space-y-4">
         <!-- Imagem de capa (se existir) -->
         <NuxtLink v-if="estudo.imagemCapa" :to="localePath(`/estudos/${estudo.id}`)" class="block aspect-[2/1] md:aspect-[2.5/1] bg-gray-100 dark:bg-gray-800 rounded-2xl overflow-hidden relative">
-          <img :src="estudo.imagemCapa" :alt="estudo.titulo" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <img :src="resolveImageUrl(estudo.imagemCapa)" :alt="estudo.titulo" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         </NuxtLink>
         <div class="space-y-3">
           <div class="flex items-center gap-3 text-sm">
@@ -53,7 +53,7 @@
           </div>
           <div>
             <NuxtLink :to="localePath(`/estudos/${estudo.id}`)" class="text-primary-600 dark:text-primary-400 font-medium text-sm hover:underline inline-flex items-center gap-1 mt-2">
-              {{ $t('common.readFullArticle') }}
+              {{ $t('common.readFullStudy') }}
             </NuxtLink>
           </div>
         </div>

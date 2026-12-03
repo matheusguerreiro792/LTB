@@ -39,7 +39,7 @@
         <div class="aspect-video bg-primary-50 dark:bg-gray-800 relative flex items-center justify-center overflow-hidden">
           <img
             v-if="item.urlImagem"
-            :src="item.urlImagem"
+            :src="resolveImageUrl(item.urlImagem)"
             :alt="item.titulo"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
