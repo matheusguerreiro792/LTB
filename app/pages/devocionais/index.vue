@@ -7,7 +7,7 @@
       </p>
       
       <!-- Filtros -->
-      <div class="flex items-center gap-2 pt-4 overflow-x-auto pb-2 scrollbar-hide">
+      <div class="flex items-center gap-2 pt-4 overflow-x-auto pb-2 scrollbar-subtle">
         <button 
           @click="selectedFilter = 'ALL'"
           :class="selectedFilter === 'ALL' ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'"
