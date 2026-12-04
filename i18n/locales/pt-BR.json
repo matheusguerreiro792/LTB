@@ -113,8 +113,12 @@
     "missionTextAfter": ".",
     "contentTitle": "O Conteúdo",
     "contentIntro": "Todo o nosso material de leitura é 100% gratuito. Queremos que você tenha acesso livre a:",
-    "contentDevotionalsLabel": "Devocionais Diários:",
+    "contentDevotionalsLabel": "Devocionais:",
     "contentDevotionalsText": " Reflexões curtas para aplicar no dia a dia.",
+    "contentArticlesLabel": "Artigos:",
+    "contentArticlesText": " Textos e reflexões fundamentados na Palavra de Deus para sua edificação.",
+    "contentStudiesLabel": "Estudos:",
+    "contentStudiesText": " Artigos profundos para quem deseja ir além na teologia.",
     "supportTitle": "Como o projeto se mantém?",
     "supportText": "Para manter o site no ar e acessível a todos, utilizamos espaços discretos para anúncios (Google AdSense) e mantemos uma loja com infoprodutos selecionados e links de afiliados para materiais edificantes que recomendamos."
   },

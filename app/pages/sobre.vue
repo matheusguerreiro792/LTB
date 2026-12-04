@@ -26,7 +26,8 @@
       </p>
       <ul>
         <li><strong>{{ $t('about.contentDevotionalsLabel') }}</strong>{{ $t('about.contentDevotionalsText') }}</li>
-        <!-- <li><strong>Estudos Teológicos:</strong> Artigos profundos para quem deseja ir além na teologia.</li> -->
+        <li><strong>{{ $t('about.contentArticlesLabel') }}</strong>{{ $t('about.contentArticlesText') }}</li>
+        <li><strong>{{ $t('about.contentStudiesLabel') }}</strong>{{ $t('about.contentStudiesText') }}</li>
       </ul>
 
       <h2 class="mb-4">{{ $t('about.supportTitle') }}</h2>

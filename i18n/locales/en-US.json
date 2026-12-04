@@ -113,8 +113,12 @@
     "missionTextAfter": ".",
     "contentTitle": "The Content",
     "contentIntro": "All of our reading material is 100% free. We want you to have open access to:",
-    "contentDevotionalsLabel": "Daily Devotionals:",
+    "contentDevotionalsLabel": "Devotionals:",
     "contentDevotionalsText": " Short reflections to apply in everyday life.",
+    "contentArticlesLabel": "Articles:",
+    "contentArticlesText": " Texts and reflections grounded in the Word of God for your edification.",
+    "contentStudiesLabel": "Studies:",
+    "contentStudiesText": " In-depth articles for those who want to go deeper into theology.",
     "supportTitle": "How is the project sustained?",
     "supportText": "To keep the site online and accessible to everyone, we use discreet ad placements (Google AdSense) and maintain a curated store with selected digital resources and affiliate links for edifying materials we recommend."
   },
