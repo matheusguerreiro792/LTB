@@ -116,7 +116,10 @@
                 <NuxtLink :to="localePath('/artigos')" class="hover:text-primary-600 transition-colors">{{ $t('footer.articles') }}
                 </NuxtLink>
               </li>
-              <!-- <li><NuxtLink :to="localePath('/estudos')" class="hover:text-primary-600 transition-colors">Estudos Teológicos</NuxtLink></li> -->
+              <li v-if="hasStudies">
+                <NuxtLink :to="localePath('/estudos')" class="hover:text-primary-600 transition-colors">{{ $t('nav.studies') }}
+                </NuxtLink>
+              </li>
               <!-- <li><NuxtLink :to="localePath('/materiais')" class="hover:text-primary-600 transition-colors">Materiais</NuxtLink></li> -->
             </ul>
           </div>
