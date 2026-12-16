@@ -2,7 +2,7 @@
   "seo": {
     "siteName": "Viva a Bíblia",
     "defaultTitle": "Viva a Bíblia | Devocionais & Estudos",
-    "defaultDescription": "Devocionais diários e estudos teológicos gratuitos baseados em comentários de Matthew Henry."
+    "defaultDescription": "Devocionais e estudos teológicos gratuitos baseados em comentários de Matthew Henry."
   },
   "nav": {
     "devotionals": "Devocionais",
@@ -18,7 +18,7 @@
   "footer": {
     "description": "Compartilhando conhecimento bíblico e devocionais com profundidade, baseado nos comentários de Matthew Henry. Para a edificação da Igreja.",
     "quickLinks": "Link Rápido",
-    "dailyDevotionals": "Devocionais Diários",
+    "dailyDevotionals": "Devocionais",
     "articles": "Artigos",
     "support": "Apoie",
     "buyMaterials": "Adquirir Materiais",
@@ -46,7 +46,7 @@
     "readFullDevotional": "Ler Devocional Completo",
     "fallbackTitleLine1": "A Sabedoria para",
     "fallbackTitleLine2": "Viver os Princípios Bíblicos",
-    "fallbackSubtitle": "Acompanhe nossos devocionais diários baseados na palavra de Deus.",
+    "fallbackSubtitle": "Acompanhe nossos devocionais baseados na palavra de Deus.",
     "recentStudies": "Estudos Recentes",
     "noStudies": "Nenhum estudo publicado ainda.",
     "recentArticles": "Artigos Recentes",
@@ -56,7 +56,7 @@
   },
   "devotionals": {
     "pageTitle": "Devocionais",
-    "heading": "Devocionais Diários",
+    "heading": "Devocionais",
     "subtitle": "Reflexões inspiradas nos comentários de Matthew Henry para edificar o seu dia.",
     "empty": "Nenhum devocional encontrado.",
     "notFoundTitle": "Devocional não encontrado",

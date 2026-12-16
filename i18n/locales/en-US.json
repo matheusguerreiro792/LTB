@@ -2,7 +2,7 @@
   "seo": {
     "siteName": "Viva a Bíblia",
     "defaultTitle": "Viva a Bíblia | Devotionals & Studies",
-    "defaultDescription": "Free daily devotionals and theological studies based on Matthew Henry Bible commentaries."
+    "defaultDescription": "Free devotionals and theological studies based on Matthew Henry Bible commentaries."
   },
   "nav": {
     "devotionals": "Devotionals",
@@ -18,7 +18,7 @@
   "footer": {
     "description": "Sharing in-depth biblical knowledge and devotionals based on the commentaries of Matthew Henry. For the edification of the Church.",
     "quickLinks": "Quick Links",
-    "dailyDevotionals": "Daily Devotionals",
+    "dailyDevotionals": "Devotionals",
     "articles": "Articles",
     "support": "Support",
     "buyMaterials": "Browse Materials",
@@ -46,7 +46,7 @@
     "readFullDevotional": "Read Full Devotional",
     "fallbackTitleLine1": "Wisdom to",
     "fallbackTitleLine2": "Live Biblical Principles",
-    "fallbackSubtitle": "Follow our daily devotionals grounded in the Word of God.",
+    "fallbackSubtitle": "Follow our devotionals grounded in the Word of God.",
     "recentStudies": "Recent Studies",
     "noStudies": "No studies published yet.",
     "recentArticles": "Recent Articles",
@@ -56,7 +56,7 @@
   },
   "devotionals": {
     "pageTitle": "Devotionals",
-    "heading": "Daily Devotionals",
+    "heading": "Devotionals",
     "subtitle": "Reflections inspired by Matthew Henry's commentaries to edify your day.",
     "empty": "No devotionals found.",
     "notFoundTitle": "Devotional not found",

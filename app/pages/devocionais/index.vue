@@ -6,8 +6,8 @@
         {{ $t('devotionals.subtitle') }}
       </p>
       
-      <!-- Filtros -->
-      <div class="flex items-center gap-2 pt-4 overflow-x-auto pb-2 scrollbar-subtle">
+      <!-- Filtros por Tema -->
+      <div v-if="availableThemes.length > 0" class="flex items-center gap-2 pt-4 overflow-x-auto pb-2 scrollbar-subtle">
         <button 
           @click="selectedFilter = 'ALL'"
           :class="selectedFilter === 'ALL' ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'"
@@ -15,11 +15,11 @@
           {{ $t('common.all') }}
         </button>
         <button 
-          v-for="livro in availableBooks" :key="livro"
-          @click="selectedFilter = livro"
-          :class="selectedFilter === livro ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'"
+          v-for="tema in availableThemes" :key="tema"
+          @click="selectedFilter = tema"
+          :class="selectedFilter === tema ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'"
           class="px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors">
-          {{ livro }}
+          {{ tema }}
         </button>
       </div>
     </header>
@@ -85,10 +85,10 @@ const devocionais = computed(() => {
     .map(d => useLocalizedDoc(d, locale.value))
 })
 
-// Extrair lista única de livros
-const availableBooks = computed(() => {
-  const books = devocionais.value.map(d => d.livro).filter(Boolean)
-  return [...new Set(books)].sort()
+// Extrair lista única de temas
+const availableThemes = computed(() => {
+  const temas = devocionais.value.map(d => d.tema).filter(Boolean)
+  return [...new Set(temas)].sort()
 })
 
 // Filtragem
@@ -96,7 +96,7 @@ const filteredDevocionais = computed(() => {
   if (selectedFilter.value === 'ALL') {
     return devocionais.value
   }
-  return devocionais.value.filter(d => d.livro === selectedFilter.value)
+  return devocionais.value.filter(d => d.tema === selectedFilter.value)
 })
 
 const formatDate = (dateStr) => {
