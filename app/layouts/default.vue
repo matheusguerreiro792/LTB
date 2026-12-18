@@ -6,10 +6,9 @@
       class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-b border-gray-200 dark:border-gray-800">
       <div class="container mx-auto px-4 h-16 flex items-center justify-between">
         <!-- Logo -->
-        <NuxtLink :to="localePath('/')" class="flex items-center gap-2 group font-noto-sans">
-          <img src="/VaB-logo.png" alt="Viva a Bíblia" class="h-14 w-auto">
-          <span class="font-bold tracking-tight text-2xl text-gray-900 dark:text-white">Viva a
-            <span class="text-primary-600 dark:text-primary-400">Bíblia</span></span>
+        <NuxtLink :to="localePath('/')" class="flex items-center group">
+          <img src="/VaB-logo-h.png" alt="Viva a Bíblia" class="h-14 w-auto rounded-lg dark:hidden">
+          <img src="/VaB-logo-h-d.png" alt="Viva a Bíblia" class="hidden dark:block h-14 w-auto rounded-lg">
         </NuxtLink>
 
         <!-- Desktop Nav -->
@@ -96,10 +95,9 @@
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div class="md:col-span-2">
-            <NuxtLink :to="localePath('/')" class="flex items-center gap-2 group mb-4 font-noto-sans">
-              <img src="/VaB-logo.png" alt="Viva a Bíblia" class="h-12 w-auto">
-              <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Viva a <span
-                  class="text-primary-600 dark:text-primary-400">Bíblia</span></span>
+            <NuxtLink :to="localePath('/')" class="inline-flex items-center group mb-4">
+              <img src="/VaB-logo.png" alt="Viva a Bíblia" class="h-16 w-auto rounded-lg dark:hidden">
+              <img src="/VaB-logo-dark-stacked.png" alt="Viva a Bíblia" class="hidden dark:block h-16 w-auto rounded-lg">
             </NuxtLink>
             <p class="text-gray-500 dark:text-gray-400 text-sm max-w-sm leading-relaxed">
               {{ $t('footer.description') }}

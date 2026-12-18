@@ -58,7 +58,7 @@
       </div>
 
       <div 
-        class="prose prose-lg dark:prose-invert prose-primary max-w-none text-gray-700 dark:text-gray-300 font-sans prose-headings:font-bold prose-a:text-primary-600 prose-blockquote:border-primary-500 prose-blockquote:bg-gray-50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-img:rounded-2xl"
+        class="prose prose-lg dark:prose-invert prose-primary max-w-none text-gray-700 dark:text-gray-300 font-sans prose-headings:font-bold prose-a:text-primary-600 prose-blockquote:border-primary-500 prose-blockquote:bg-gray-50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-img:rounded-2xl prose-li:marker:text-primary-500"
         v-html="htmlContent">
       </div>
 
